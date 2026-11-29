@@ -6,7 +6,6 @@ import { resolveOrigin } from '@/lib/resolve-origin';
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? 'https://login.bagdja.com';
 const CLIENT_ID = process.env.NEXT_PUBLIC_CLIENT_ID ?? 'auction-market';
-const CLIENT_SECRET = process.env.OAUTH_CLIENT_SECRET ?? '';
 const REDIRECT_URI =
   process.env.NEXT_PUBLIC_REDIRECT_URI ?? 'http://localhost:5012/auth/callback';
 
@@ -83,7 +82,6 @@ export async function GET(request: NextRequest) {
         code,
         redirect_uri: REDIRECT_URI,
         client_id: CLIENT_ID,
-        client_secret: CLIENT_SECRET,
         code_verifier: codeVerifier,
       }),
     });
